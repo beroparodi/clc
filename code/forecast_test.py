@@ -1,4 +1,5 @@
-"""Forecasts of Eq. (14) against the empirical law, Eq. (1), for 25 COBS light curves (Sec. III C).
+"""Forecasts of Eq. (14) against the empirical law (Eq. 2 of the paper; Eq. 1 in the comments below) for 25
+COBS light curves (paper Sec. VI; supplementary material, "A forecast test with 24 comets").
 
 The sample was assembled in three steps, each rule fixed before the forecasts of its comets were computed:
   * the ten comets of the interactive tool (FIRST);
@@ -195,7 +196,7 @@ def best_case(c, pts, m, s, setup):
 
 def run(verbose=True):
     data, rows = load(), []
-    pro = [(jd("2021-12-15T00:00"), 18.99, 0.05), (jd("2024-02-15T00:00"), 17.38, 0.03)]   # LOOK, LCO (r' in 6")
+    pro = [(jd("2022-02-01T00:00"), 19.01, 0.03), (jd("2024-02-15T00:00"), 17.38, 0.03)]   # LOOK, LCO (r' in 6")
     for key in SAMPLE:
         c = COMETS[key]
         setup = dict(j=1, ap=6.0, msun=-26.93) if key == "un271" else dict(j=0, ap=20000.0, msun=-26.762)

@@ -25,7 +25,22 @@ Built-in comets: from the paper, C/2014 UN271 (Bernardinelli–Bernstein) with t
 
 ## Code (`code/`)
 
-Python 3 (numpy, scipy). Keep the files in one folder and run each script from there. These scripts were written for an earlier, research version of the paper; their section, equation and note numbers refer to that version.
+Python 3 (numpy, scipy). Keep the files in one folder and run each script from there; `code/README.txt` lists them all.
+
+Scripts of the paper and its supplementary material (numbering as in the paper):
+
+| file | purpose |
+|---|---|
+| `model.py` | the physical law, Eq. (14), with up to three ices on separate patches |
+| `fig_eta_n.py` | Fig. 2: η(*r*) and *n*<sub>C</sub>(*r*) of the three ices |
+| `alt_figs.py` | Fig. 3 and Table II |
+| `fig_red2.py` | Fig. 4: Hale–Bopp and 12P/Pons–Brooks, both laws fitted to the early arc |
+| `fig_hb.py`, `hb_gas.py`, `fig_l3.py` | Fig. S1: Hale–Bopp and C/2019 L3 |
+| `fig_forecast.py`, `un271_panel.py` | Fig. S2: 12P/Pons–Brooks and C/2014 UN271 |
+| `hindsight_arcs.py` | whole apparitions in hindsight, before and after perihelion, and the gas-drag test |
+| `physics_check.py`, `hb_example.py` | checks of Eq. (12) and of the numbers in the text |
+
+The following scripts were written for an earlier, research version of the paper; their section, equation and note numbers refer to that version (there the empirical law is Eq. 1).
 
 | file | purpose |
 |---|---|

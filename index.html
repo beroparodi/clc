@@ -288,19 +288,19 @@ footer p{margin:.4rem 0}
         <option value="own">Your own numbers</option>
       </select>
       <div class="three">
-        <div><div class="lab"><label for="bq"><span class="m">Q</span> (s⁻¹)</label></div><input id="bq" type="text" inputmode="decimal"></div>
+        <div><div class="lab"><label for="bq"><span class="m">Q<sub>g</sub></span> (s⁻¹)</label></div><input id="bq" type="text" inputmode="decimal"></div>
         <div><div class="lab"><label for="br"><span class="m">r</span> (au)</label></div><input id="br" type="text" inputmode="decimal"></div>
         <div><div class="lab"><label for="brn"><span class="m">R<sub>N</sub></span> (km)</label></div><input id="brn" type="text" inputmode="decimal"></div>
       </div>
       <div class="out" id="bout" aria-live="polite"></div>
-      <p class="hint">Water from the whole projected disk at the subsolar point, the most a nucleus of radius R<sub>N</sub> can deliver: Q<sub>max</sub> = πR<sub>N</sub>²(1−A<sub>B</sub>)S<sub>⊙</sub>η/(r²L m). An active fraction f = Q/Q<sub>max</sub> above 1 needs another water source, such as icy grains in the coma.</p>
+      <p class="hint">Water from the whole projected disk at the subsolar point, the most a nucleus of radius R<sub>N</sub> can deliver: Q<sub>max</sub> = πR<sub>N</sub>²(1−A<sub>B</sub>)S<sub>⊙</sub>η/(r²L m). An active fraction f = Q<sub>g</sub>/Q<sub>max</sub> above 1 needs another water source, such as icy grains in the coma.</p>
     </div>
   </figure>
   <figure>
     <figcaption><span>Backtest: the <span class="m">p–q</span> diagram of water production</span><span id="swansum" class="key"></span></figcaption>
     <canvas id="c4" role="img" aria-label="Exponents p of the SOHO/SWAN water production laws against perihelion distance, with the band predicted for a constant active area"></canvas>
     <div class="tip" id="tip" hidden></div>
-    <p class="hint" style="padding:6px 4px 0">Exponent p of Q ∝ r<sup>p</sup> before (●) and after (■) perihelion for 82 apparitions of 58 comets (Combi et al. 2019 and later SWAN papers, 3I/ATLAS from Tan et al. 2026). Open squares: medians in q bins split at 0.3, 0.6, 0.9, 1.1 and 1.4 au, with 68% bootstrap bars. The dark band spans the constant-area prediction from the isothermal (dashed) to the subsolar limit (solid); the light band adds a dust mantle of any conductance h ≥ 0.03 W m⁻² K⁻¹ (dotted top). A mantle can only flatten the law, so the steep points need a growing active area. Hover to see each comet.</p>
+    <p class="hint" style="padding:6px 4px 0">Exponent p of Q<sub>g</sub> ∝ r<sup>p</sup> before (●) and after (■) perihelion for 82 apparitions of 58 comets (Combi et al. 2019 and later SWAN papers, 3I/ATLAS from Tan et al. 2026). Open squares: medians in q bins split at 0.3, 0.6, 0.9, 1.1 and 1.4 au, with 68% bootstrap bars. The dark band spans the constant-area prediction from the isothermal (dashed) to the subsolar limit (solid); the light band adds a dust mantle of any conductance h ≥ 0.03 W m⁻² K⁻¹ (dotted top). A mantle can only flatten the law, so the steep points need a growing active area. Hover to see each comet.</p>
   </figure>
 </div>
 
@@ -477,7 +477,7 @@ const PRESETS = {
   un271: {
     orbit: { q: "10.94525581", e: "0.99869477", i: "95.55335892", Om: "190.0846361196", w: "326.33161880945", T: fmtDT(msOf(2462892.9068)) },
     ice: "CO2", cz: 1, HN: 8.40, beta: 0.04, lk: Math.log10(4.110e6), j: 1, ap: 6, msun: -26.93, y0: 2010, y1: 2036, ref: "2024-02-15", view: "mag", cut: "2024-06-01",
-    obs: "# r′ magnitude in a 6″ radius aperture\n2021-12-15 18.99 0.05  # LOOK, Oct 2021–Feb 2022 (Kelley et al. 2022)\n2024-02-15 17.38 0.03  # LCO, Feb 2024 (Roth et al. 2025)",
+    obs: "# r′ magnitude in a 6″ radius aperture\n2022-02-01 19.01 0.03  # LOOK, Jan–Feb 2022 (Kelley et al. 2022)\n2024-02-15 17.38 0.03  # LCO, Feb 2024 (Roth et al. 2025)",
     nbox: { r0: 16.70, r1: 19.4, n: 9.6, s: 0.3 },        // the coma index measured between the two points (Sec. VI)
     note: "Nucleus 120–140 km across (H<sub>N</sub> = 8.40 in r′). K is anchored on the 2024 point with CO₂ at the subsolar point (μ = 271), as in Fig. S2b of the paper's supplementary material. The later points are monthly medians of amateur CCD photometry from COBS (2024 Oct – 2026 Nov), not fitted: each magnitude, measured in a 8–73″ aperture, is converted to r′ in 6″ by removing the nucleus, scaling the coma flux by 6″/ρ (a steady coma) and taking V − r′ = 0.22. Converted this way they follow the CO₂ forecast (median offset 0.00 mag), while the empirical law through the two professional points, with a constant n, is about 0.45 mag too bright. The conversion is uncertain by about half a magnitude: the main observer’s apertures suggest a coma flux growing as ρ<sup>0.6</sup>, which would make the points 0.65 mag brighter and favor the constant n. Clear “fit only before” to fit all points."
   },
@@ -987,7 +987,7 @@ function score(html, cls) { const e = $("score"); e.innerHTML = html; e.classNam
 const BPRE = { neo: { q: "5.27e30", r: "0.337", rn: "3.5" }, "3i": { q: "4.5e28", r: "1.49", rn: "1.3" } };
 function budget() {
   const Q = num($("bq").value), r = num($("br").value), RN = num($("brn").value);
-  if (!(Q > 0 && r > 0 && RN > 0)) { $("bout").innerHTML = "Enter Q, r and R<sub>N</sub>."; return; }
+  if (!(Q > 0 && r > 0 && RN > 0)) { $("bout").innerHTML = "Enter Q<sub>g</sub>, r and R<sub>N</sub>."; return; }
   const qm = qMax(RN, r, "H2O", 1), f = Q / qm, rmin = RN * Math.sqrt(f);
   $("bout").innerHTML = `Q<sub>max</sub> = ${sci(qm, 3)} s⁻¹ &nbsp;·&nbsp; f = ${f.toPrecision(3)} &nbsp;<span class="pill ${f <= 1 ? "ok" : "no"}">${f <= 1 ? "power suffices" : "needs another source"}</span><br>smallest nucleus for f ≤ 1: R<sub>N</sub> = ${rmin.toPrecision(3)} km`;
 }
