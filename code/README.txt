@@ -1,8 +1,32 @@
-Supplementary material: "Forecasting comet light curves from sublimation physics"
+Code and data of "How bright will a comet get? A physical magnitude law" and its supplementary material
 
 Python 3 code (numpy and scipy; tested with Python 3.13, numpy 2.5, scipy 1.18) that reproduces the
 numbers, tables and figures of the paper. Keep all files in one folder and run each script from
 there. EXERCISES.txt suggests how to use the code and the data in a course.
+
+Scripts of the paper and its supplementary material (Eq., Sec., Fig. and Table numbers as in the paper;
+"Fig. S..." is in the supplementary material):
+
+  model.py                 The physical law, Eq. (14): nucleus + coma fed by up to three ices on
+                           separate patches; fits of the coma constant (used by the scripts below)
+  fig_eta_n.py             Fig. 2: eta(r) and n_C(r) for CO, CO2 and water, and n for three ices on
+                           separate patches (fig_eta_n_part1.tex, fig_eta_n_part2.tex, fig_mix.tex)
+  alt_figs.py              Fig. 3 (the empirical law as a tangent) and Table II (the dimming D(x))
+  fig_red2.py              Fig. 4: Hale-Bopp and 12P/Pons-Brooks, both laws fitted to the early arc
+  fig_hb.py, hb_gas.py     Fig. S1a, b: Hale-Bopp production rates and whole apparition
+  fig_l3.py                Fig. S1c: C/2019 L3 (ATLAS), two ices on separate patches
+  fig_forecast.py          Fig. S2a: 12P/Pons-Brooks, forecasts and whole apparition
+  un271_panel.py           Fig. S2b: C/2014 UN271 (with un271_cobs_table.py, the COBS check)
+  hindsight_arcs.py        Whole apparitions in hindsight, both laws fitted before and after
+                           perihelion, and the test with grain speeds set by gas drag (last
+                           paragraph of the 24-comet section of the supplementary material; Sec. VII)
+  physics_check.py         Checks of Eq. (12) against numerical derivatives and of numbers in the text
+  hb_example.py            The numbers of the Hale-Bopp example (Sec. VI)
+  hbEMP78_CO_OH.txt        Hale-Bopp CO and OH production rates (Biver et al., tabulated data)
+
+Scripts written for an earlier, research version of the paper, which the scripts above import. Their
+comments use that version's numbering: there the empirical law is Eq. (1) and the physical law Eq. (14);
+the power balance is Eqs. (8)-(11) in both versions.
 
   un271_model.py           Energy balance (Eqs. 8-11) at the subsolar point, on the sunlit
                            hemisphere of a slow rotator and for an isothermal body; nucleus +
@@ -56,10 +80,14 @@ Usage (running times on a laptop):
        python forecast_test.py        (about three minutes)
        python whole_apparitions.py    (about a minute; fig4 prints the coordinates of Fig. 4)
        python earlier_model_revisited.py
+       python fig_eta_n.py, alt_figs.py, fig_red2.py, fig_hb.py, hb_gas.py, fig_l3.py,
+              fig_forecast.py, physics_check.py, hb_example.py   (seconds each)
+       python un271_panel.py          (seconds)
+       python hindsight_arcs.py       (about ten minutes)
 
 The binned light curves were made from COBS records retrieved on 2026 November 17 (C/2014 UN271:
 November 16; see cobs/README.txt). The raw records are not included: bin_cobs.py --fetch downloads
 them and bin_cobs.py bins them with the rule of the paper (COBS keeps adding records, so the bins
 may change slightly).
 
-License: CC BY 4.0 (code and text); the COBS data in cobs/ are CC BY-NC-SA 4.0.
+License: MIT (code, see LICENSE); the COBS data in cobs/ are CC BY-NC-SA 4.0.

@@ -106,7 +106,7 @@ if __name__ == "__main__":
     print(f"  O-C vs CO2: before 2025 Apr {np.median(early):+.2f} (N = {len(early)}), after {np.median(late):+.2f} (N = {len(late)});"
           f" trend {cf[1]:+.3f} +- {s_tr:.3f} mag/yr")
     # filtered observer MAS01 (V and R, Johnson-Cousins) for both conversions: the calibration epochs of
-    # 2022 January and 2023 December lie close to the professional values 18.99 (LOOK) and 17.38 (LCO)
+    # 2022 January and 2023 December lie close to the professional values 19.01 (LOOK) and 17.38 (LCO)
     for g in (1.0, round(gam, 2)):
         print(f"  MAS01 (filtered V/R, 21-54\" apertures), conversion with rho^{g}:")
         for r in rows:
@@ -115,7 +115,7 @@ if __name__ == "__main__":
                 t, m, o, me = p
                 print(f"   {t.date()} {me}  r'(6\") = {m:.2f}   CO2 {forecast(t, sc['CO2']):.2f}  CO {forecast(t, sc['CO']):.2f}")
     # calibration: move the professional values to the dates of the filtered points with the CO2 curve
-    for (tp, mp), tf in (((datetime(2021, 12, 15), 18.99), datetime(2022, 1, 25)),
+    for (tp, mp), tf in (((datetime(2022, 2, 1), 19.01), datetime(2022, 1, 25)),
                          ((datetime(2024, 2, 15), 17.38), datetime(2023, 12, 9))):
         exp_ = mp + forecast(tf, sc["CO2"]) - forecast(tp, sc["CO2"])
         out = []

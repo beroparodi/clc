@@ -281,19 +281,19 @@ footer p{margin:.4rem 0}
         <option value="own">Your own numbers</option>
       </select>
       <div class="three">
-        <div><div class="lab"><label for="bq"><span class="m">Q</span> (s⁻¹)</label></div><input id="bq" type="text" inputmode="decimal"></div>
+        <div><div class="lab"><label for="bq"><span class="m">Q<sub>g</sub></span> (s⁻¹)</label></div><input id="bq" type="text" inputmode="decimal"></div>
         <div><div class="lab"><label for="br"><span class="m">r</span> (au)</label></div><input id="br" type="text" inputmode="decimal"></div>
         <div><div class="lab"><label for="brn"><span class="m">R<sub>N</sub></span> (km)</label></div><input id="brn" type="text" inputmode="decimal"></div>
       </div>
       <div class="out" id="bout" aria-live="polite"></div>
-      <p class="hint">Water from the whole projected disk at the subsolar point, the most a nucleus of radius R<sub>N</sub> can deliver: Q<sub>max</sub> = πR<sub>N</sub>²(1−A<sub>B</sub>)S<sub>⊙</sub>η/(r²L m). An active fraction f = Q/Q<sub>max</sub> above 1 needs another water source, such as icy grains in the coma.</p>
+      <p class="hint">Water from the whole projected disk at the subsolar point, the most a nucleus of radius R<sub>N</sub> can deliver: Q<sub>max</sub> = πR<sub>N</sub>²(1−A<sub>B</sub>)S<sub>⊙</sub>η/(r²L m). An active fraction f = Q<sub>g</sub>/Q<sub>max</sub> above 1 needs another water source, such as icy grains in the coma.</p>
     </div>
   </figure>
   <figure>
     <figcaption><span>Backtest: the <span class="m">p–q</span> diagram of water production</span><span id="swansum" class="key"></span></figcaption>
     <canvas id="c4" role="img" aria-label="Exponents p of the SOHO/SWAN water production laws against perihelion distance, with the band predicted for a constant active area"></canvas>
     <div class="tip" id="tip" hidden></div>
-    <p class="hint" style="padding:6px 4px 0">Exponent p of Q ∝ r<sup>p</sup> before (●) and after (■) perihelion for 82 apparitions of 58 comets (Combi et al. 2019 and later SWAN papers, 3I/ATLAS from Tan et al. 2026). Open squares: medians in q bins split at 0.3, 0.6, 0.9, 1.1 and 1.4 au, with 68% bootstrap bars. The dark band spans the constant-area prediction from the isothermal (dashed) to the subsolar limit (solid); the light band adds a dust mantle of any conductance h ≥ 0.03 W m⁻² K⁻¹ (dotted top). A mantle can only flatten the law, so the steep points need a growing active area. Hover to see each comet.</p>
+    <p class="hint" style="padding:6px 4px 0">Exponent p of Q<sub>g</sub> ∝ r<sup>p</sup> before (●) and after (■) perihelion for 82 apparitions of 58 comets (Combi et al. 2019 and later SWAN papers, 3I/ATLAS from Tan et al. 2026). Open squares: medians in q bins split at 0.3, 0.6, 0.9, 1.1 and 1.4 au, with 68% bootstrap bars. The dark band spans the constant-area prediction from the isothermal (dashed) to the subsolar limit (solid); the light band adds a dust mantle of any conductance h ≥ 0.03 W m⁻² K⁻¹ (dotted top). A mantle can only flatten the law, so the steep points need a growing active area. Hover to see each comet.</p>
   </figure>
 </div>
 

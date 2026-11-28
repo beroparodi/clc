@@ -22,7 +22,7 @@ def year(J):
 def fits(key, data):
     c = F.COMETS[key]
     setup = dict(j=1, ap=6.0, msun=-26.93) if key == "un271" else dict(j=0, ap=20000.0, msun=-26.762)
-    pro = [(F.jd("2021-12-15T00:00"), 18.99, 0.05), (F.jd("2024-02-15T00:00"), 17.38, 0.03)]
+    pro = [(F.jd("2022-02-01T00:00"), 19.01, 0.03), (F.jd("2024-02-15T00:00"), 17.38, 0.03)]
     obs = sorted(data[key]) if key != "un271" else pro + sorted(data[key])
     J = np.array([o[0] for o in obs]); m = np.array([o[1] for o in obs]); s = np.array([o[2] for o in obs])
     pts = np.array([F.ephem(c, v) for v in J])

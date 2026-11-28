@@ -81,11 +81,14 @@ def add_mags(m1, m2):
     return -2.5 * lg(10**(-0.4 * m1) + 10**(-0.4 * m2))
 
 # --- data ------------------------------------------------------------------
-EP1 = dict(label="LOOK mean Oct 2021-Feb 2022", date=datetime(2021, 12, 15),
-           H=5.98, sH=0.05, phase_corr=True)        # Kelley et al. 2022
+# EP1: weighted mean effective Hr of the 12 LOOK points of 2022 January-February (Kelley et al. 2022,
+# Table 1; the quiescent epoch, M. S. P. Kelley, priv. comm. 2026), sd/sqrt(12) as its error; mean date.
+# The table's Hr assumes 0.0439 mag/deg (fitted to the table), so adding it back recovers the 6" magnitude.
+EP1 = dict(label="LOOK mean Jan-Feb 2022", date=datetime(2022, 2, 1),
+           H=5.988, sH=0.033, phase_corr=True)      # Kelley et al. 2022
 EP2 = dict(label="LCO mean Feb 2024", date=datetime(2024, 2, 15),
            m=17.38, sm=0.03)                        # Roth et al. 2025
-BETA_C, S_BETA_C = 0.035, 0.010                     # coma phase coefficient (approx.)
+BETA_C, S_BETA_C = 0.0439, 0.0                      # phase coefficient used for the table's Hr
 
 def epoch_values(ep, rng=None):
     g = ephem(ep["date"]); r, D, a = g["r"], g["D"], g["phase"]
@@ -119,7 +122,7 @@ if __name__ == "__main__":
             s += f" {x:>4s}: {T:5.1f} {e:6.3f}|{e4:6.3f}"
         print(s)
     # note on the root of Eq. (8): dropping one term of the balance (subsolar CO2 at the two epochs)
-    for r in (16.70, 19.53):
+    for r in (16.70, 19.36):
         T, z, e = balance(r, "CO2")
         T_rad = ((1 - A_B) * S0 / (EPS * SIG * r**2))**0.25          # radiation only
         z_lim = (1 - A_B) * S0 / (r**2 * latent("CO2"))               # sublimation only (eta = 1)
