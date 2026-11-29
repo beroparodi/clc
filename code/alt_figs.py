@@ -33,14 +33,14 @@ nuc = " ".join("(%.4f,%.3f)" % (r, HN + 5*np.log10(r)) for r in (0.5, 12))
 out = ["\\addplot[black, line width=1.1pt] coordinates {%s};" % pts,
        "\\addplot[black, densely dashed, line width=0.6pt] coordinates {%s};" % asym,
        "\\addplot[black, line width=0.5pt] coordinates {%s};" % nuc]
-for r0, anc in ((0.8, "south west"), (3.0, "north east"), (5.5, "west"), (10.0, "north east")):
+for r0, anc, extra in ((0.8, "south west", ""), (3.0, "north east", ""), (5.5, "west", ""), (10.0, "south east", ", xshift=6pt, yshift=4pt")):
     n0, y0 = nloc(r0), red(r0)
     f = min(1.9, 10**(2.0/(2.5*n0)))
     a, b = r0/f, r0*f
     seg = " ".join("(%.4f,%.3f)" % (r, y0 + 2.5*n0*np.log10(r/r0)) for r in (a, b))
     out.append("\\addplot[warm, line width=0.8pt] coordinates {%s};" % seg)
     out.append("\\fill[warm] (axis cs:%.4f,%.3f) circle (1.5pt);" % (r0, y0))
-    out.append("\\node[font=\\scriptsize, text=warm, anchor=%s, inner sep=%dpt] at (axis cs:%.4f,%.3f) {$n = %.1f$};" % (anc, 4 if anc == "west" else 2, r0, y0, n0))
+    out.append("\\node[font=\\scriptsize, text=warm, anchor=%s, inner sep=%dpt%s] at (axis cs:%.4f,%.3f) {$n = %.1f$};" % (anc, 4 if anc == "west" else 2, extra, r0, y0, n0))
     print("tangent at r=%.1f: n=%.2f, eta=%.3f, nucleus share=%.2f" % (r0, n0, M.eta(r0, "H2O", 1.0), nu*r0**1.5/(M.eta(r0,"H2O",1.0)+nu*r0**1.5)))
 open("fig_alt_tangent.tex", "w").write("\n".join(out) + "\n")
 print("range of red:", min(red(r) for r in R), max(red(r) for r in R))
