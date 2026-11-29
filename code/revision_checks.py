@@ -6,6 +6,8 @@
    July 2023 on (bins 8-24), with the forecasts for perihelion.
 3. The switch-on distance r_1/2 as a second free constant besides m1 (universal shape of eta in x = r/r_1/2,
    Table II), for the six early bins of Hale-Bopp and the 25 bins of 12P.
+4. A smaller grain term: the coma term eta r^-3 instead of eta r^-7/2 in Eq. (14) (7.5 instead of 8.75,
+   limit n = 3, grains with n_v = 1), in the forecast test and in hindsight (one constant per comet).
 
 Usage: python revision_checks.py        (needs numpy and scipy; run from this folder; takes a few minutes)"""
 import os, sys
@@ -81,9 +83,30 @@ def r_half(key, sel_fn, label):
           f"({ok.min():.2f}-{ok.max():.2f}); chi2 {chi2[i]:.0f} for {dof} dof")
 
 
+def limit_three():
+    from un271_model import eta as eta_
+    std = F.model
+    def make(p):
+        def model(c, pts, x, chi, lk, setup):
+            HN, beta, j, ap, msun = c["HN"], 0.04, setup["j"], setup["ap"], setup["msun"]
+            mu = 10**lk * (ap * F.ARCSEC / (4 * F.AU_CM) if j == 1 else ap * 1e5 / (4 * F.AU_CM**2)) * 10**(0.4 * (HN - msun))
+            r, D, al = pts[:, 0], pts[:, 1], pts[:, 2]
+            et = np.array([eta_(rv, x, chi) for rv in r]); ph = al * beta
+            return HN + 5 * np.log10(r * D) + ph - 2.5 * np.log10(1 + mu * et * r**(-p) * D**j * 10**(0.4 * ph))
+        return model
+    print("\nLimit of the coma index (forecast rms: mean (median); switch-on; others | hindsight, one constant):")
+    for p, lab in ((1.5, "7/2, Eq. (14) as derived"), (1.0, "3, 7.5 instead of 8.75")):
+        F.model = make(p)
+        rows = [r for r in F.run(verbose=False) if "UN271" not in r[0]]
+        f = np.array([r[4] for r in rows]); h = np.array([r[7] for r in rows]); on = np.array([r[12] for r in rows])
+        print(f"  limit {lab:26s} {f.mean():.2f} ({np.median(f):.2f}); {f[on].mean():.2f}; {f[~on].mean():.2f} | {h.mean():.2f}")
+    F.model = std
+
+
 if __name__ == "__main__":
     fixed_indices()
     pons_brooks()
     print("\nSwitch-on distance as a free constant (compare Table I: water 3.33/1.66, CO2 13.2/6.61, CO 202/101 au):")
     r_half("hb", lambda J, c: np.arange(len(J)) < 6, "Hale-Bopp, six early bins")
     r_half("p12", lambda J, c: np.arange(len(J)) < 25, "12P/Pons-Brooks, 25 bins up to 2023 Dec")
+    limit_three()
