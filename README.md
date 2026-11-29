@@ -38,6 +38,7 @@ Scripts of the paper and its supplementary material (numbering as in the paper):
 | `fig_hb.py`, `hb_gas.py`, `fig_l3.py` | Fig. S1: Hale–Bopp and C/2019 L3 |
 | `fig_forecast.py`, `un271_panel.py` | Fig. S2: 12P/Pons–Brooks and C/2014 UN271 |
 | `hindsight_arcs.py` | whole apparitions in hindsight, before and after perihelion, and the gas-drag test |
+| `revision_checks.py` | fixed indices in the forecast test, 12P from its outburst on, and the switch-on distance as a free constant |
 | `physics_check.py`, `hb_example.py` | checks of Eq. (12) and of the numbers in the text |
 
 The following scripts were written for an earlier, research version of the paper; their section, equation and note numbers refer to that version (there the empirical law is Eq. 1).

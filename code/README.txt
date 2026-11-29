@@ -20,6 +20,8 @@ Scripts of the paper and its supplementary material (Eq., Sec., Fig. and Table n
   hindsight_arcs.py        Whole apparitions in hindsight, both laws fitted before and after
                            perihelion, and the test with grain speeds set by gas drag (last
                            paragraph of the 24-comet section of the supplementary material; Sec. VII)
+  revision_checks.py       Fixed indices 2.5-4 in the forecast test, 12P fitted from its outburst on, and
+                           the switch-on distance as a free constant (supplement, Exercises 6, 10, 11)
   physics_check.py         Checks of Eq. (12) against numerical derivatives and of numbers in the text
   hb_example.py            The numbers of the Hale-Bopp example (Sec. VI)
   hbEMP78_CO_OH.txt        Hale-Bopp CO and OH production rates (Biver et al., tabulated data)
@@ -84,6 +86,7 @@ Usage (running times on a laptop):
               fig_forecast.py, physics_check.py, hb_example.py   (seconds each)
        python un271_panel.py          (seconds)
        python hindsight_arcs.py       (about ten minutes)
+       python revision_checks.py      (a few minutes)
 
 The binned light curves were made from COBS records retrieved on 2026 November 17 (C/2014 UN271:
 November 16; see cobs/README.txt). The raw records are not included: bin_cobs.py --fetch downloads
