@@ -14,15 +14,16 @@ For each comet the points are sorted in time and split in half.  On the first ha
 isothermal) and the case with the lowest chi^2 is kept; the empirical law m = m0 + 5 lg D + 2.5 n lg r
 is fitted (m0 and n) by weighted least squares.  Both then forecast the second half (rms in mag).
 An ice "switches on" within the fitted half when the kept case gives a local activity index
-n = 7/2 - d ln(eta)/d ln(r) above 4.5 at some point of that half (Sec. II C); this flag was fixed
-before the forecasts of the 25-comet sample were computed.
+n = 7/2 - d ln(eta)/d ln(r) above 4.5 at some point of that half (paper, Sec. III C).  The threshold
+was set after the first 20 comets had suggested the effect; any threshold between 3.9 and 4.9 flags the
+same nine comets (supplementary material, "A forecast test with 24 comets").
 Two ices (added after the one-ice test; design fixed before its forecasts were computed): a volatile ice
 V and water W share one heat spread and act on separate patches, Afrho = (K_V eta_V + K_W eta_W) r^-3/2,
 with K_V, K_W >= 0; the pairs are CO + H2O (subsolar and isothermal water), CO2 + H2O subsolar and
 CO2 + H2O isothermal; both constants and the pair are fitted on the first half (two constants, like
 Eq. (1) with m0 and n).  Whole apparitions: one ice with one mu, and the same ice with one mu before and
 one after perihelion (the change of the active area).
-C/2014 UN271 as in Sec. IV A: CO2 at the subsolar point with K from the 2024 LCO point, the empirical
+C/2014 UN271 (supplementary material, "C/2014 UN271"; not part of the 24-comet statistics): CO2 at the subsolar point with K from the 2024 LCO point, the empirical
 law through the two professional points, tested on the COBS monthly medians (r' in 6").
 Total magnitudes of the other comets are compared in a fixed aperture of 20 000 km (j = 0) with
 beta_N = 0.04 and the nucleus magnitudes below (15 = placeholder for an unmeasured nucleus).
@@ -82,7 +83,7 @@ COBS_DES = {"hb": "C/1995 O1", "hyak": "C/1996 B2", "neo": "C/2020 F3", "p12": "
             "q2": "C/2014 Q2", "k2": "C/2017 K2", "t2": "C/2017 T2", "p1": "C/2009 P1", "e3": "C/2022 E3",
             "l3": "C/2019 L3", "l4": "C/2011 L4", "a6": "C/2025 A6", "v2j": "C/2015 V2", "v2z": "C/2020 V2",
             "us10": "C/2013 US10", "k1": "C/2012 K1", "g2": "C/2021 G2", "e2": "C/2022 E2", "n2": "C/2022 N2"}
-N_SWITCH = 4.5           # threshold of the switch-on flag (Sec. II C)
+N_SWITCH = 4.5           # threshold of the switch-on flag (paper Sec. III C; set after the first 20 comets)
 
 def n_local(r, x, chi, h=1e-3):
     """Local activity index of a dominant coma, n = 7/2 - d ln(eta)/d ln(r)."""
@@ -242,8 +243,9 @@ def run(verbose=True):
             w = sum(r[4] < r[j] - 0.05 for r in sel); l = sum(r[4] > r[j] + 0.05 for r in sel)
             p = binomtest(w, w + l, 0.5, alternative="greater").pvalue if w + l else float("nan")
             return w, len(sel) - w - l, l, p, float(np.median([r[j] - r[4] for r in sel]))
-        on = [r for r in rows if r[12]]; off = [r for r in rows if not r[12]]
-        for grp, sel in (("all 25", rows), (f"ice switches on (n > {N_SWITCH})", on), ("no switch-on", off)):
+        test = [r for r in rows if "UN271" not in r[0]]      # the statistics leave out the hindcast of UN271
+        on = [r for r in test if r[12]]; off = [r for r in test if not r[12]]
+        for grp, sel in ((f"all {len(test)}", test), (f"ice switches on (n > {N_SWITCH})", on), ("no switch-on", off)):
             print(f"-- {grp}: {len(sel)} comets")
             for lab, j in (("n fitted (m0, n)", 5), ("n = 3.5 fixed (m0)", 9), ("n = 4 fixed (m0)", 10)):
                 w, e, l, p, g = score(sel, j)
@@ -259,7 +261,7 @@ def run(verbose=True):
         for r in rows:
             pr = r[14]; lab = f"{pr[0]}{'' if pr[1] == 1 else ' iso'} + {pr[2]}{'' if pr[3] == 1 else ' iso'}"
             print(f"{r[0]:30s} {lab:20s} {r[16] / r[15] if r[15] > 0 else np.inf:9.3g}   {r[13]:5.2f}   {r[4]:5.2f}   {r[5]:5.2f}   {r[9]:5.2f}")
-        for grp, sel in (("all 25", rows), ("switch-on", on), ("no switch-on", off)):
+        for grp, sel in ((f"all {len(test)}", test), ("switch-on", on), ("no switch-on", off)):
             for lab, j in (("one ice", 4), ("n fitted", 5), ("n = 3.5", 9)):
                 w = sum(r[13] < r[j] - 0.05 for r in sel); l = sum(r[13] > r[j] + 0.05 for r in sel)
                 p = binomtest(w, w + l, 0.5, alternative="greater").pvalue if w + l else float("nan")
