@@ -2,7 +2,7 @@
 
 The interactive tool and code accompanying
 
-> B. R. Parodi, *How bright will a comet get? A physical magnitude law* (in preparation)
+> B. R. Parodi, *How bright will a comet get? A physical magnitude law* (submitted)
 
 ## Light Up a Comet (interactive)
 
