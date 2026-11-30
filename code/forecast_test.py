@@ -13,8 +13,10 @@ For each comet the points are sorted in time and split in half.  On the first ha
 (one constant K) for each of the five cases (CO, CO2 and H2O at the subsolar point, CO2 and H2O
 isothermal) and the case with the lowest chi^2 is kept; the empirical law m = m0 + 5 lg D + 2.5 n lg r
 is fitted (m0 and n) by weighted least squares.  Both then forecast the second half (rms in mag).
-An ice "switches on" within the fitted half when the kept case gives a local activity index
-n = 7/2 - d ln(eta)/d ln(r) above 4.5 at some point of that half (paper, Sec. III C).  The threshold
+An ice "switches on" within the fitted half when the index of the kept ice alone,
+n_i = 7/2 - d ln(eta_i)/d ln(r) of Eq. (15), exceeds 4.5 at some point of that half (paper, Sec. III C);
+the index of the whole comet, n = 7/2 - d ln(Phi)/d ln(r) with the nucleus, flags the same nine comets
+(revision_checks.py).  The threshold
 was set after the first 20 comets had suggested the effect; any threshold between 3.9 and 4.9 flags the
 same nine comets (supplementary material, "A forecast test with 24 comets").
 Two ices (added after the one-ice test; design fixed before its forecasts were computed): a volatile ice
