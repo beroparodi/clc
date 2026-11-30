@@ -1,4 +1,5 @@
-"""Checks added in the revision (supplementary material, Exercises 6, 10 and 11, and Sec. "12P/Pons-Brooks").
+"""Checks added in the revision (supplementary material: Exercises 3, 6, 10 and 11, the sections on 12P and
+the 24-comet test, and the caption of Table S2).
 
 1. Forecast test with a fixed activity index n = 2.5, 3, 3.5 and 4 (only m0 fitted on the first half),
    against the physical law and the empirical law with fitted n, for the 24 comets of forecast_test.py.
@@ -8,6 +9,8 @@
    Table II), for the six early bins of Hale-Bopp and the 25 bins of 12P.
 4. A smaller grain term: the coma term eta r^-3 instead of eta r^-7/2 in Eq. (14) (7.5 instead of 8.75,
    limit n = 3, grains with n_v = 1), in the forecast test and in hindsight (one constant per comet).
+5. The switch-on flag with the index of the whole comet, n = 7/2 - d ln(Phi)/d ln(r) (Eq. 15, nucleus
+   included), against the index n_i of the ice alone that forecast_test.py uses.
 
 Usage: python revision_checks.py        (needs numpy and scipy; run from this folder; takes a few minutes)"""
 import os, sys
@@ -103,6 +106,28 @@ def limit_three():
     F.model = std
 
 
+def flag_with_nucleus():
+    data = F.load()
+    def n_comet(r, x, chi, mu, h=1e-3):          # Phi = eta + psi r^3/2 with psi = 1/mu, up to a constant factor
+        Phi = lambda rr: mu * eta(rr, x, chi) + rr**1.5
+        return 3.5 - (np.log(Phi(r * (1 + h))) - np.log(Phi(r * (1 - h)))) / (np.log(1 + h) - np.log(1 - h))
+    print("\nSwitch-on flag (n_max > 4.5 on the first half): ice alone n_i against the whole comet n (Eq. 15)")
+    same = 0; total = 0
+    for key in F.SAMPLE:
+        if key == "un271":
+            continue
+        c = F.COMETS[key]; obs = sorted(data[key])
+        J = np.array([o[0] for o in obs]); m = np.array([o[1] for o in obs]); s = np.array([o[2] for o in obs])
+        pts = np.array([F.ephem(c, v) for v in J]); tr = np.arange(len(J) // 2)
+        x, chi, lk, _ = F.best_case(c, pts[tr], m[tr], s[tr], SETUP)
+        mu = 10**lk * (SETUP["ap"] * 1e5 / (4 * F.AU_CM**2)) * 10**(0.4 * (c["HN"] - SETUP["msun"]))
+        ni = max(F.n_local(rv, x, chi) for rv in pts[tr, 0]); nc = max(n_comet(rv, x, chi, mu) for rv in pts[tr, 0])
+        total += 1; same += (ni > F.N_SWITCH) == (nc > F.N_SWITCH)
+        if ni > F.N_SWITCH or nc > F.N_SWITCH:
+            print(f"  {c['name']:30s} n_i {ni:5.2f}   n {nc:5.2f}")
+    print(f"  same flag for {same} of {total} comets")
+
+
 if __name__ == "__main__":
     fixed_indices()
     pons_brooks()
@@ -110,3 +135,4 @@ if __name__ == "__main__":
     r_half("hb", lambda J, c: np.arange(len(J)) < 6, "Hale-Bopp, six early bins")
     r_half("p12", lambda J, c: np.arange(len(J)) < 25, "12P/Pons-Brooks, 25 bins up to 2023 Dec")
     limit_three()
+    flag_with_nucleus()
